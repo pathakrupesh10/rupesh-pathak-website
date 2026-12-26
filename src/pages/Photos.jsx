@@ -9,36 +9,6 @@ const allPhotos = [
     src: heroImage,
     alt: 'Expedition ridge at golden hour',
     tag: 'Featured'
-  },
-  {
-    id: 2,
-    src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&h=1600&fit=crop',
-    alt: 'Snow-covered mountain peaks',
-    tag: 'Peaks'
-  },
-  {
-    id: 3,
-    src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=1600&fit=crop',
-    alt: 'Traveler on a remote trail',
-    tag: 'Trail'
-  },
-  {
-    id: 4,
-    src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&h=1600&fit=crop',
-    alt: 'Forest route in soft light',
-    tag: 'Forest'
-  },
-  {
-    id: 5,
-    src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=1600&fit=crop',
-    alt: 'Night landscape under the stars',
-    tag: 'Night'
-  },
-  {
-    id: 6,
-    src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&h=1600&fit=crop',
-    alt: 'Cliffside mountain view',
-    tag: 'Altitude'
   }
 ]
 
@@ -65,7 +35,7 @@ export default function Photos() {
         </div>
         <div className="photos-intro-copy">
           <p>
-            These photographs are less about perfection and more about atmosphere, memory, and the feeling of being present in a place.
+            My photographs are less about perfection and more about atmosphere, memory, and the feeling of being present in a place.
           </p>
           <a href="https://www.instagram.com/manual_eyes_/" target="_blank" rel="noopener noreferrer" className="photos-instagram">
             See my photography on Instagram, @manual_eyes_
@@ -74,7 +44,7 @@ export default function Photos() {
       </section>
 
       <section className="photos-grid-section">
-        <div className="photos-grid">
+        <div className={`photos-grid ${allPhotos.length === 1 ? 'single' : ''}`}>
           {allPhotos.map((photo, index) => (
             <div
               key={photo.id}

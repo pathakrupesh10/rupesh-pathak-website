@@ -544,3 +544,17 @@
     text-align: center;
   }
 }
+
+/* One photo: show it whole. The grid returns when more are added. */
+.featured-photos-grid.single {
+  display: block;
+}
+
+.featured-photos-grid.single img {
+  display: block;
+  height: auto;
+}
+
+.featured-photos-grid.single .photo-item {
+  min-height: 0;
+}

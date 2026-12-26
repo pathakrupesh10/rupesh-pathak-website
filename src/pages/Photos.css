@@ -174,3 +174,13 @@
     grid-auto-rows: 300px;
   }
 }
+
+/* One photo: show it whole. The grid returns when more are added. */
+.photos-grid.single {
+  display: block;
+}
+
+.photos-grid.single img {
+  display: block;
+  height: auto;
+}

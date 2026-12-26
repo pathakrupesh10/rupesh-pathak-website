@@ -32,16 +32,6 @@ const featuredPhotos = [
     id: 1,
     src: heroImage,
     alt: 'Expedition ridge at golden hour'
-  },
-  {
-    id: 2,
-    src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&h=1600&fit=crop',
-    alt: 'Snow-covered mountain peaks'
-  },
-  {
-    id: 3,
-    src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=1600&fit=crop',
-    alt: 'Traveler on a remote trail'
   }
 ]
 
@@ -181,9 +171,9 @@ export default function Home() {
       <section className="gallery-section">
         <div className="section-heading">
           <p className="section-label">Photography</p>
-          <h2 className="section-title">Selected images from the trail.</h2>
+          <h2 className="section-title">A moment from the trail.</h2>
         </div>
-        <div className="featured-photos-grid editorial">
+        <div className={`featured-photos-grid ${featuredPhotos.length === 1 ? 'single' : 'editorial'}`}>
           {featuredPhotos.map((photo) => (
             <div key={photo.id} className="photo-item" onClick={() => setSelectedPhoto(photo)}>
               <img src={photo.src} alt={photo.alt} />
