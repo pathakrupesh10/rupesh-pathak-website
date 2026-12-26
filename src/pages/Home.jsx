@@ -229,7 +229,7 @@ export default function Home() {
               If you want the site to feel more like a modern explorer’s platform, this section carries the same energy as the reference: clear positioning, dark contrast, and direct calls to connect.
             </p>
             <div className="social-links">
-              <a href="https://www.instagram.com/manual_eyes_/" target="_blank" rel="noopener noreferrer" className="social-link">
+              <a href="https://www.instagram.com/_rupeshpathak_/" target="_blank" rel="noopener noreferrer" className="social-link">
                 Instagram
               </a>
               <a href="https://x.com/_rupeshpathak_" target="_blank" rel="noopener noreferrer" className="social-link">

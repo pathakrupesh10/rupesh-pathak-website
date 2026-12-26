@@ -63,9 +63,14 @@ export default function Photos() {
           <p className="section-label">Archive</p>
           <h2 className="section-title">Through my lens.</h2>
         </div>
-        <p className="photos-intro-copy">
-          These photographs are less about perfection and more about atmosphere, memory, and the feeling of being present in a place.
-        </p>
+        <div className="photos-intro-copy">
+          <p>
+            These photographs are less about perfection and more about atmosphere, memory, and the feeling of being present in a place.
+          </p>
+          <a href="https://www.instagram.com/manual_eyes_/" target="_blank" rel="noopener noreferrer" className="photos-instagram">
+            See my photography on Instagram, @manual_eyes_
+          </a>
+        </div>
       </section>
 
       <section className="photos-grid-section">
