@@ -1,70 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
 import './Contact.css'
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  })
-
-  const [submitted, setSubmitted] = useState(false)
-  const [errorMessage, setErrorMessage] = useState('')
-  const [isSending, setIsSending] = useState(false)
-  const openedAt = useRef(0)
-  const trapRef = useRef(null)
-
-  useEffect(() => {
-    openedAt.current = Date.now()
-  }, [])
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setErrorMessage('')
-    setIsSending(true)
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          ...formData,
-          contact_ref: trapRef.current.value,
-          elapsedMs: Date.now() - openedAt.current
-        })
-      })
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}))
-        throw new Error(data.error || 'Unable to send your message right now.')
-      }
-
-      setSubmitted(true)
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      })
-      setTimeout(() => setSubmitted(false), 3000)
-    } catch (error) {
-      setErrorMessage(error.message || 'Unable to send your message right now. Please try again later.')
-      return
-    } finally {
-      setIsSending(false)
-    }
-  }
-
   return (
     <div className="contact">
       <div className="contact-header">
@@ -81,88 +17,16 @@ export default function Contact() {
       </div>
 
       <div className="contact-container">
-        <div className="contact-form-section">
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="name">Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                maxLength={100}
-                placeholder="Your name"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                maxLength={254}
-                placeholder="your@email.com"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="subject">Subject</label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                required
-                maxLength={150}
-                placeholder="What's this about?"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                maxLength={5000}
-                placeholder="Your message..."
-                rows="6"
-              ></textarea>
-            </div>
-
-            {/* Hidden from people; bots that fill it in are rejected. */}
-            <div className="form-trap" aria-hidden="true">
-              <label htmlFor="contact_ref">Leave this empty</label>
-              <input ref={trapRef} type="text" id="contact_ref" name="contact_ref" tabIndex={-1} autoComplete="off" />
-            </div>
-
-            <button type="submit" className="submit-btn" disabled={isSending}>
-              {isSending ? 'Sending...' : 'Send Message'}
-            </button>
-            {submitted && <p className="success-message">Thank you. Your message has been sent to Rupesh.</p>}
-            {errorMessage && <p className="error-message">{errorMessage}</p>}
-          </form>
-        </div>
-
         <div className="contact-info-section">
           <div className="contact-info">
             <h3>Connect With Me</h3>
-            <p>Follow the work, reach out directly, or use the form for a more detailed message.</p>
+            <p>Follow the work or reach out directly by email.</p>
 
             <div className="social-section">
               <h4>Social Platforms</h4>
               <div className="social-links">
                 <a 
-                  href="https://www.instagram.com/manual_eyes_/" 
+                  href="https://www.instagram.com/_rupeshpathak_/" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="social-link-item"
