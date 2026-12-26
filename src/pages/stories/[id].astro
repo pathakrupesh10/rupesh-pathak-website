@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getStories } from '../../lib/stories';
+
+export async function getStaticPaths() {
+  const stories = await getStories();
+  return stories.map((story) => ({ params: { id: story.id }, props: { story } }));
+}
+interface Props {
+  story: CollectionEntry<'stories'>;
+}
+const { story } = Astro.props;
+const { title, description, facts, cover, coverAlt } = story.data;
+const { Content } = await render(story);
+---
+
+<Base title={`${title} | Rupesh Pathak`} description={description} image={cover} type="article">
+  <article>
+    <i class="line start" aria-hidden="true"></i>
+    <div class="story">
+      <h1>{title}</h1>
+      <p class="facts">{facts}</p>
+      {cover && <Picture src={cover} formats={['avif', 'webp']} widths={[480, 720, 1440]} sizes="(max-width: 760px) 100vw, 720px" alt={coverAlt!} />}
+      <Content />
+      <p class="more"><a href="/stories/">All stories</a></p>
+    </div>
+  </article>
+</Base>

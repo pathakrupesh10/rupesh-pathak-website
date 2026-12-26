@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import { Font, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import hero from '../assets/hero.jpg';
+import Nav from '../components/Nav.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  type?: 'website' | 'article';
+  /** The home page puts the menu over its photo. */
+  ownNav?: boolean;
+  noindex?: boolean;
+}
+const { title, description, image = hero, type = 'website', ownNav = false, noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const card = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
+const cardUrl = new URL(card.src, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Rupesh Pathak: stories" href="/rss.xml" />
+    <meta name="theme-color" content="#22364f" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={cardUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-body" preload />
+    <Font cssVariable="--font-title" preload />
+  </head>
+  <body>
+    {!ownNav && <header class="bar"><Nav /></header>}
+    <main><slot /></main>
+    <footer><span>Rupesh Pathak, New Delhi</span><a href="/rss.xml">RSS feed</a></footer>
+  </body>
+</html>

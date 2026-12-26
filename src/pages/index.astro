@@ -1,0 +1,100 @@
+---
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import hero from '../assets/hero.jpg';
+import phone from '../assets/phone.jpg';
+import { getStories } from '../lib/stories';
+
+const wide = await getImage({ src: hero, format: 'webp', widths: [1080, 1600, 2048] });
+const tall = await getImage({ src: phone, format: 'webp', widths: [600, 900] });
+const [latest] = await getStories();
+const parts = latest ? (await render(latest)).headings.filter((h) => h.depth === 2) : [];
+const quote = '“The purpose of life is to do hard things.”'.split(' ');
+---
+
+<Base title="Rupesh Pathak | Travel stories and photography" description="I travel, trek and take photographs, then write down what each trip taught me." ownNav>
+  <header class="top">
+    <picture>
+      <source media="(max-width:760px)" srcset={tall.srcSet.attribute} sizes="100vw" type="image/webp" />
+      <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="2048" height="1536" fetchpriority="high" alt="Eight people seen from behind on a mountain ridge at dusk, two of them holding up peace signs" />
+    </picture>
+    <Nav />
+    <div class="hi">
+      <h1>Hey, I’m Rupesh.</h1>
+      <div>
+        <p>I travel, trek and take photographs, then write down what each trip taught me.</p>
+        {latest ? <a class="btn" href={`/stories/${latest.id}/`}>Read my {latest.id === 'rishikesh' ? 'first' : 'latest'} story</a> : <a class="btn" href="/photography/">See my photography</a>}
+      </div>
+    </div>
+  </header>
+
+  {latest && (
+    <section class="band lead" id="stories">
+      <i class="line" aria-hidden="true"></i>
+      <h2>{latest.data.headline}</h2>
+      <div><p>{latest.data.description}</p></div>
+    </section>
+    <section class="band parts">
+      <p>Pick a part to start reading.</p>
+      <ol>{parts.map((h) => <li><a href={`/stories/${latest.id}/#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </section>
+  )}
+
+  <section class="band photo">
+    <h2>I learned to look on Delhi’s streets</h2>
+    <p>Street photography came first. I walked around New Delhi with a camera, watching light, gestures and strangers. A weekend trek took the same habit into the mountains.<br /><a class="go" href="/photography/">See my photography</a></p>
+  </section>
+
+  <section class="band thought">
+    <p class="big">{quote.map((word) => <><span>{word}</span>{' '}</>)}</p>
+    <details>
+      <summary>Read the full thought</summary>
+      <p>For me, the answer I’ve come to believe in is simple, yet powerful: finding happiness.</p>
+      <p>Life throws a lot at us. But what if these challenges weren’t just roadblocks, but clues? What if life is more like an adventure, where each problem is a puzzle to solve?</p>
+      <p>To crack these puzzles, we often have to push ourselves. We have to do hard things: learn, grow, face discomfort. If you keep going, something shifts. You begin to experience small wins, moments of growth, and eventually fulfillment. That fulfillment is happiness.</p>
+      <p>And what’s life, if not a great adventure?</p>
+    </details>
+  </section>
+
+  <section class="band about" id="about">
+    <h2>I’m still near the start</h2>
+    <div><p>I’m based in New Delhi. I don’t have a long list of expeditions to show you yet. This site is where I’ll keep the record as it grows.</p></div>
+  </section>
+
+  <section class="band follow">
+    <h2>See where I go next</h2>
+    <ul>
+      <li><a href="https://www.instagram.com/_rupeshpathak_/"><h3>Instagram</h3><span>@_rupeshpathak_</span></a></li>
+      <li><a href="https://x.com/_rupeshpathak_"><h3>X</h3><span>@_rupeshpathak_</span></a></li>
+      <li><a href="https://www.linkedin.com/in/pathak-rupesh/"><h3>LinkedIn</h3><span>pathak-rupesh</span></a></li>
+    </ul>
+  </section>
+
+  <section class="band hello" id="hello">
+    <div>
+      <h2>Write to me</h2>
+      <p>Tell me about a trip, a photography project or a story of your own.</p>
+      <a class="btn" href="mailto:pathakrupesh@zohomail.in">Send me an email</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', () => {
+    gsap.from('.hi h1,.hi>div', { y: 20, duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' });
+    gsap.fromTo('.top picture img', { scale: 1 }, { scale: 1.05, transformOrigin: '36% 40%', ease: 'none', scrollTrigger: { trigger: '.top', start: 'top top', end: 'bottom top', scrub: 0.4 } });
+    if (document.querySelector('.lead')) {
+      gsap.from('.lead .line', { scaleX: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.lead', start: 'top 75%', once: true } });
+    }
+    gsap.from('.big span', { color: '#738093', stagger: 0.5, ease: 'none', scrollTrigger: { trigger: '.big', start: 'top 82%', end: 'top 34%', scrub: 0.4 } });
+  });
+  const refresh = () => ScrollTrigger.refresh();
+  document.fonts.ready.then(refresh);
+  document.querySelector('details')?.addEventListener('toggle', refresh);
+</script>

@@ -1,16 +1,24 @@
-# React + Vite
+# rupesh-pathak.vercel.app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Rupesh Pathak's website and travel blog. Pushing `master` publishes it.
 
-Currently, two official plugins are available:
+## Add a story
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Copy `src/content/stories/_template.md` and rename it, for example `kedarkantha.md`. The name becomes the web address.
+2. Fill in the top part and write below it.
+3. Put photos in `src/content/stories/photos/`.
+4. Keep `draft: true` until it is ready. Drafts show on your Mac, never on the live site.
+5. When it is ready, change it to `draft: false`, commit and push.
 
-## React Compiler
+## Run it on your Mac
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+`npm run check` finds mistakes and `npm run build` makes the live version.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Credits
+
+Started from the official [Astro blog template](https://github.com/withastro/astro/tree/main/examples/blog) (MIT, see `LICENSE-astro-template.txt`). Fonts: Figtree and Bricolage Grotesque (SIL Open Font License, see `src/assets/fonts/OFL.txt`). Motion: [GSAP](https://gsap.com), standard no-charge licence.

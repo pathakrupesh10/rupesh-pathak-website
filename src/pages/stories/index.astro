@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getStories } from '../../lib/stories';
+const stories = await getStories();
+---
+
+<Base title="Stories | Rupesh Pathak" description="Travel stories by Rupesh Pathak.">
+  <section class="band page"><h1>Stories</h1><p>What each trip taught me, one trip at a time.</p></section>
+  <ol class="list">
+    {stories.map(({ id, data }) => (
+      <li>
+        <i class="line" aria-hidden="true"></i>
+        <a href={`/stories/${id}/`}><h2>{data.title}</h2></a>
+        <div><p>{data.description}</p><p class="facts">{data.facts}{data.draft && ' (draft, only on your Mac)'}</p></div>
+      </li>
+    ))}
+  </ol>
+  {stories.length === 0 && <p class="empty">The first story is being written.</p>}
+</Base>

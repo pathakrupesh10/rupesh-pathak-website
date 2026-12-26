@@ -1,0 +1,16 @@
+---
+const links = [
+  ['/stories/', 'Stories'],
+  ['/photography/', 'Photography'],
+  ['/#about', 'About'],
+  ['/#hello', 'Contact']
+];
+const here = Astro.url.pathname;
+---
+
+<nav aria-label="Main">
+  <a class="logo" href="/">Rupesh Pathak</a>
+  {links.map(([href, label]) => (
+    <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>

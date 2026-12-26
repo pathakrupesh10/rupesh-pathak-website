@@ -1,0 +1,16 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import hero from '../assets/hero.jpg';
+---
+
+<Base title="Photography | Rupesh Pathak" description="Street and travel photography by Rupesh Pathak, New Delhi.">
+  <section class="band page">
+    <h1>Photography</h1>
+    <p>Street photography came first. I walked around New Delhi with a camera, watching light, gestures and strangers.</p>
+    <p><a href="https://www.instagram.com/manual_eyes_/">See my photography on Instagram, @manual_eyes_</a></p>
+  </section>
+  <div class="shots">
+    <Picture src={hero} formats={['avif', 'webp']} widths={[640, 1080, 1600, 2048]} sizes="(max-width: 760px) 100vw, 90vw" loading="eager" alt="Eight people seen from behind on a mountain ridge at dusk, two of them holding up peace signs" />
+  </div>
+</Base>
