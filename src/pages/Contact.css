@@ -73,6 +73,11 @@
   gap: 1.2rem;
 }
 
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
