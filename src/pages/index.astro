@@ -1,14 +1,15 @@
 ---
-import { getImage } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import hero from '../assets/hero.jpg';
-import phone from '../assets/phone.jpg';
+import lake from '../assets/photos/lake-peaks.jpg';
+import campfire from '../assets/photos/triund-campfire.jpg';
+import boat from '../assets/photos/fog-boat.jpg';
+import ridge from '../assets/hero.jpg';
+import portrait from '../assets/photos/portrait-bridge.jpg';
 import { getStories } from '../lib/stories';
 
-const wide = await getImage({ src: hero, format: 'webp', widths: [1080, 1600, 2048] });
-const tall = await getImage({ src: phone, format: 'webp', widths: [600, 900] });
 const [latest] = await getStories();
 const parts = latest ? (await render(latest)).headings.filter((h) => h.depth === 2) : [];
 const quote = '“The purpose of life is to do hard things.”'.split(' ');
@@ -16,16 +17,17 @@ const quote = '“The purpose of life is to do hard things.”'.split(' ');
 
 <Base title="Rupesh Pathak | Travel stories and photography" description="I travel, trek and take photographs, then write down what each trip taught me." ownNav>
   <header class="top">
-    <picture>
-      <source media="(max-width:760px)" srcset={tall.srcSet.attribute} sizes="100vw" type="image/webp" />
-      <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="2048" height="1536" fetchpriority="high" alt="Eight people seen from behind on a mountain ridge at dusk, two of them holding up peace signs" />
-    </picture>
     <Nav />
     <div class="hi">
-      <h1>Hey, I’m Rupesh.</h1>
-      <div>
+      <div class="say">
+        <h1>Hey, I’m Rupesh.</h1>
         <p>I travel, trek and take photographs, then write down what each trip taught me.</p>
         {latest ? <a class="btn" href={`/stories/${latest.id}/`}>Read my {latest.id === 'rishikesh' ? 'first' : 'latest'} story</a> : <a class="btn" href="/photography/">See my photography</a>}
+      </div>
+      <div class="set">
+        <Picture src={portrait} formats={['avif', 'webp']} widths={[480, 800, 1200, 1500]} sizes="(max-width: 760px) 385px, 46vw" loading="eager" fetchpriority="high" alt="Rupesh with a backpack and a helmet, standing on a footbridge in the hills" />
+        <Picture src={campfire} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 90vw, 44vw" loading="eager" alt="Friends sitting around a small fire at night, with snowy mountains and stars behind them" />
+        <Picture src={lake} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 62vw, 28vw" loading="eager" alt="Snowy Himalayan peaks reflected in a small dark lake" />
       </div>
     </div>
   </header>
@@ -45,6 +47,7 @@ const quote = '“The purpose of life is to do hard things.”'.split(' ');
   <section class="band photo">
     <h2>I learned to look on Delhi’s streets</h2>
     <p>Street photography came first. I walked around New Delhi with a camera, watching light, gestures and strangers.<br /><a class="go" href="/photography/">See my photography</a></p>
+    <a class="wide" href="/photography/"><Picture src={boat} formats={['avif', 'webp']} widths={[480, 800, 1200, 2000]} sizes="90vw" alt="A man rowing a wooden boat through thick fog" /></a>
   </section>
 
   <section class="band thought">
@@ -58,9 +61,11 @@ const quote = '“The purpose of life is to do hard things.”'.split(' ');
     </details>
   </section>
 
+  <Picture class="ridge" src={ridge} formats={['avif', 'webp']} widths={[640, 1080, 2048]} sizes="100vw" alt="Eight people seen from behind on a mountain ridge at dusk, two of them holding up peace signs" />
+
   <section class="band about" id="about">
-    <h2>I’m still near the start</h2>
-    <div><p>I’m based in New Delhi. I don’t have a long list of expeditions to show you yet. This site is where I’ll keep the record as it grows.</p></div>
+    <div><h2>I’m still near the start</h2>
+    <p>I’m based in New Delhi. I don’t have a long list of expeditions to show you yet. This site is where I’ll keep the record as it grows.</p></div>
   </section>
 
   <section class="band follow">
@@ -87,8 +92,7 @@ const quote = '“The purpose of life is to do hard things.”'.split(' ');
 
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', () => {
-    gsap.from('.hi h1,.hi>div', { y: 20, duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' });
-    gsap.fromTo('.top picture img', { scale: 1 }, { scale: 1.05, transformOrigin: '36% 40%', ease: 'none', scrollTrigger: { trigger: '.top', start: 'top top', end: 'bottom top', scrub: 0.4 } });
+    gsap.from('.say>*,.set picture', { y: 20, duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' });
     if (document.querySelector('.lead')) {
       gsap.from('.lead .line', { scaleX: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.lead', start: 'top 75%', once: true } });
     }

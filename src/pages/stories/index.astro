@@ -1,7 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PhotoRows from '../../components/PhotoRows.astro';
+import campfire from '../../assets/photos/triund-campfire.jpg';
+import valley from '../../assets/photos/kheerganga-valley.jpg';
+import road from '../../assets/photos/mountain-road.jpg';
+import cow from '../../assets/photos/chhattisgarh-cow.jpg';
+import lake from '../../assets/photos/udaipur-lake.jpg';
 import { getStories } from '../../lib/stories';
 const stories = await getStories();
+const trips = [
+  [
+    { src: campfire, alt: 'Friends sitting around a small fire at night, with snowy mountains and stars behind them', caption: 'Triund, December 2020' },
+    { src: valley, alt: 'A pine forest and a river in a deep green valley', caption: 'Parvati Valley, June 2023' }
+  ],
+  [{ src: road, alt: 'A scooter on a bend in a mountain road in early sunlight', caption: 'Near Mussoorie, January 2026' }],
+  [
+    { src: cow, alt: 'A curious cow looking into the camera on a wet street at dusk', caption: 'Chhattisgarh, August 2026' },
+    { src: lake, alt: 'Old buildings along the edge of a calm lake', caption: 'Udaipur, December 2026' }
+  ]
+];
 ---
 
 <Base title="Stories | Rupesh Pathak" description="Travel stories by Rupesh Pathak.">
@@ -16,4 +33,6 @@ const stories = await getStories();
     ))}
   </ol>
   {stories.length === 0 && <p class="empty">The first story is being written.</p>}
+  <section class="trips"><h2>Photos from my trips</h2></section>
+  <PhotoRows rows={trips} />
 </Base>

@@ -1,16 +1,40 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import hero from '../assets/hero.jpg';
+import PhotoRows from '../components/PhotoRows.astro';
+import ridge from '../assets/hero.jpg';
+import boat from '../assets/photos/fog-boat.jpg';
+import dogs from '../assets/photos/fog-dogs.jpg';
+import tree from '../assets/photos/fog-tree.jpg';
+import tomb from '../assets/photos/humayuns-tomb.jpg';
+import pots from '../assets/photos/clay-pots.jpg';
+import lattice from '../assets/photos/humayuns-tomb-window.jpg';
+import stall from '../assets/photos/roadside-stall.jpg';
+import kumbh from '../assets/photos/mahakumbh.jpg';
+
+const rows = [
+  [{ src: boat, alt: 'A man rowing a wooden boat through thick fog', caption: 'Boat in fog, January 2025' }],
+  [
+    { src: dogs, alt: 'A dog standing by a cracked wall, with more dogs and a person fading into the fog behind', caption: 'Dogs in fog, January 2025' },
+    { src: tree, alt: 'A person bending over a camera beside a bare tree in fog', caption: 'Tree in fog, January 2025' }
+  ],
+  [
+    { src: pots, alt: 'A tall pile of round clay pots', caption: 'Clay pots, October 2021' },
+    { src: lattice, alt: 'Light coming through a carved stone window into a dark room', caption: 'Humayun’s Tomb, January 2021' },
+    { src: kumbh, alt: 'People and their bags spread across a wide sandy riverbank', caption: 'Mahakumbh, January 2025' }
+  ],
+  [
+    { src: tomb, alt: 'Humayun’s Tomb behind five tall palm trees', caption: 'Humayun’s Tomb, February 2021' },
+    { src: stall, alt: 'A motorcycle parked in front of a roadside food stall in warm light', caption: 'Roadside stall, February 2025' }
+  ],
+  [{ src: ridge, alt: 'Eight people seen from behind on a mountain ridge at dusk, two of them holding up peace signs', caption: 'On a ridge at dusk' }]
+];
 ---
 
-<Base title="Photography | Rupesh Pathak" description="Street and travel photography by Rupesh Pathak, New Delhi.">
+<Base title="Photography | Rupesh Pathak" description="Street and travel photography by Rupesh Pathak, New Delhi." image={boat}>
   <section class="band page">
     <h1>Photography</h1>
     <p>Street photography came first. I walked around New Delhi with a camera, watching light, gestures and strangers.</p>
     <p><a href="https://www.instagram.com/manual_eyes_/">See my photography on Instagram, @manual_eyes_</a></p>
   </section>
-  <div class="shots">
-    <Picture src={hero} formats={['avif', 'webp']} widths={[640, 1080, 1600, 2048]} sizes="(max-width: 760px) 100vw, 90vw" loading="eager" alt="Eight people seen from behind on a mountain ridge at dusk, two of them holding up peace signs" />
-  </div>
+  <PhotoRows rows={rows} />
 </Base>
