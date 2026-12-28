@@ -9,9 +9,13 @@ import boat from '../assets/photos/fog-boat.jpg';
 import ridge from '../assets/hero.jpg';
 import portrait from '../assets/photos/portrait-bridge.jpg';
 import { getStories } from '../lib/stories';
+import { trips } from '../lib/trips';
 
 const [latest] = await getStories();
 const parts = latest ? (await render(latest)).headings.filter((h) => h.depth === 2) : [];
+const email = 'pathakrupesh@zohomail.in';
+const joinLink = (trip: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(`I want to join: ${trip}`)}&body=${encodeURIComponent('Hi Rupesh,\n\nMy name:\nMy city:\nTreks I have done before:\nMy questions:\n')}`;
 const quote = '“The purpose of life is to do hard things.”'.split(' ');
 ---
 
@@ -41,6 +45,27 @@ const quote = '“The purpose of life is to do hard things.”'.split(' ');
     <section class="band parts">
       <p>Pick a part to start reading.</p>
       <ol>{parts.map((h) => <li><a href={`/stories/${latest.id}/#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </section>
+  )}
+
+  {trips.length > 0 && (
+    <section class="band join" id="trips">
+      <h2>Come on my next trip</h2>
+      {trips.map((trip) => (
+        <article>
+          <figure>
+            <Picture src={trip.photo} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 90vw, 50vw" alt={trip.alt} />
+            <figcaption>{trip.caption}</figcaption>
+          </figure>
+          <div>
+            <h3>{trip.name}</h3>
+            <p class="when">{trip.facts}</p>
+            {trip.text.map((line) => <p>{line}</p>)}
+            <a class="btn" href={joinLink(trip.name)}>Ask to join</a>
+            <p class="mail">Or write to {email}</p>
+          </div>
+        </article>
+      ))}
     </section>
   )}
 
@@ -81,7 +106,7 @@ const quote = '“The purpose of life is to do hard things.”'.split(' ');
     <div>
       <h2>Write to me</h2>
       <p>Tell me about a trip, a photography project or a story of your own.</p>
-      <a class="btn" href="mailto:pathakrupesh@zohomail.in">Send me an email</a>
+      <a class="btn" href={`mailto:${email}`}>Send me an email</a>
     </div>
   </section>
 </Base>

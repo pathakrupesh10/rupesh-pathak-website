@@ -1,6 +1,8 @@
 ---
+import { trips } from '../lib/trips';
 const links = [
   ['/stories/', 'Stories'],
+  ...(trips.length ? [['/#trips', 'Trips']] : []),
   ['/photography/', 'Photography'],
   ['/#about', 'About'],
   ['/#hello', 'Contact']
