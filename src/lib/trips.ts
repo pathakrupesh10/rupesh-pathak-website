@@ -22,6 +22,6 @@ export const trips: Trip[] = [
     ],
     photo: camp,
     alt: 'Orange, red and green tents spread across a snowy valley, seen from above',
-    caption: 'Camp on my mountaineering course, October 2026'
+    caption: 'Camp at Mirathang on my mountaineering course, October 2026'
   }
 ];
