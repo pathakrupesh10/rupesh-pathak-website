@@ -6,14 +6,45 @@ import valley from '../../assets/photos/kheerganga-valley.jpg';
 import road from '../../assets/photos/mountain-road.jpg';
 import cow from '../../assets/photos/chhattisgarh-cow.jpg';
 import lake from '../../assets/photos/udaipur-lake.jpg';
+import bridge from '../../assets/photos/root-bridge.jpg';
+import camp from '../../assets/photos/bmc-camp.jpg';
+import grass from '../../assets/photos/bmc-grass.jpg';
+import monastery from '../../assets/photos/bmc-monastery.jpg';
+import helmets from '../../assets/photos/bmc-helmets.jpg';
+import packs from '../../assets/photos/bmc-packs.jpg';
+import river from '../../assets/photos/bmc-river.jpg';
+import batch from '../../assets/photos/bmc-batch.jpg';
+import lakes from '../../assets/photos/bmc-lakes.jpg';
+import boots from '../../assets/photos/bmc-boots.jpg';
+import glacier from '../../assets/photos/bmc-glacier.jpg';
 import { getStories } from '../../lib/stories';
 const stories = await getStories();
+// The camp photo leads. The rest follow the order of the course.
+const course = [
+  [{ src: camp, alt: 'Orange, red and green tents spread across a snowy valley, seen from above', caption: 'Camp after snow, 5 October' }],
+  [
+    { src: grass, alt: 'A selfie on a grassy slope, with trainees resting and sitting in rows behind', caption: 'A break on the grass, 18 September' },
+    { src: monastery, alt: 'The inside of a monastery hall with bright cloth hangings and a golden altar', caption: 'Inside a monastery, 20 September' }
+  ],
+  [
+    { src: helmets, alt: 'Trainees in climbing helmets walking along a path in a green valley', caption: 'Walking out in helmets, 26 September' },
+    { src: packs, alt: 'Trainees with large rucksacks walking up a road below a jagged cliff', caption: 'Full packs, 1 October' },
+    { src: river, alt: 'A fast river running past yellow bushes and a dark forest', caption: 'By the river, 2 October' }
+  ],
+  [{ src: batch, alt: 'A large group in warm jackets sitting together on broken rock below a mountain', caption: 'The batch, 5 October' }],
+  [
+    { src: lakes, alt: 'Two blue lakes in a bare, rocky valley with mountains behind', caption: 'Two lakes, 7 October' },
+    { src: boots, alt: 'Crossed boots on yellow grass, with snowy peaks in the distance', caption: 'Boots up, 8 October' }
+  ],
+  [{ src: glacier, alt: 'A white glacier flowing between dark rock walls under heavy cloud', caption: 'The glacier, 9 October' }]
+];
 const trips = [
   [
     { src: campfire, alt: 'Friends sitting around a small fire at night, with snowy mountains and stars behind them', caption: 'Triund, December 2020' },
     { src: valley, alt: 'A pine forest and a river in a deep green valley', caption: 'Parvati Valley, June 2023' }
   ],
   [{ src: road, alt: 'A scooter on a bend in a mountain road in early sunlight', caption: 'Near Mussoorie, January 2026' }],
+  [{ src: bridge, alt: 'Two bridges grown from tree roots, one above the other, over a shallow pool', caption: 'Living root bridge, October 2026' }],
   [
     { src: cow, alt: 'A curious cow looking into the camera on a wet street at dusk', caption: 'Chhattisgarh, August 2026' },
     { src: lake, alt: 'Old buildings along the edge of a calm lake', caption: 'Udaipur, December 2026' }
@@ -33,6 +64,8 @@ const trips = [
     ))}
   </ol>
   {stories.length === 0 && <p class="empty">The first story is being written.</p>}
+  <section class="trips"><h2>My mountaineering course</h2><p>In September and October 2026 I did the Basic Mountaineering Course at NIMAS in Dirang, Arunachal Pradesh.</p></section>
+  <PhotoRows rows={course} />
   <section class="trips"><h2>Photos from my trips</h2></section>
   <PhotoRows rows={trips} />
 </Base>

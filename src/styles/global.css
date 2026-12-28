@@ -25,7 +25,7 @@ body{display:flex;flex-direction:column;min-height:100svh}main{flex:1}footer{bac
 .bar{padding:24px var(--side)}
 .line.start{width:max(50%,calc(50% + 120px));margin-top:clamp(16px,3vw,48px)}
 .page{padding-block:clamp(32px,5vw,72px) 48px}.page h1{font-size:clamp(44px,6.4vw,84px);max-width:14ch}.page p{font-size:var(--l);line-height:1.45;max-width:36ch;margin-top:20px}
-.shots{padding:0 var(--side) clamp(64px,8vw,120px)}.row{display:flex;gap:clamp(12px,1.6vw,24px);margin-bottom:28px}.row:last-child{margin-bottom:0}figcaption{margin-top:8px;font-size:var(--s);color:#3f4d60}.trips{padding:0 var(--side) 32px}
+.shots{padding:0 var(--side) clamp(64px,8vw,120px)}.row{display:flex;gap:clamp(12px,1.6vw,24px);margin-bottom:28px}.row:last-child{margin-bottom:0}figcaption{margin-top:8px;font-size:var(--s);color:#3f4d60}.trips{padding:0 var(--side) 32px}.trips p{margin-top:12px;max-width:34em}
 .shots img,.story img{width:100%;height:auto;border-radius:12px}.story img{margin-top:24px}
 .list{list-style:none;padding:0;margin-bottom:clamp(64px,8vw,120px)}.list li{display:grid;grid-template-columns:7fr 4fr;gap:24px 7vw;padding:0 var(--side) 56px}.list .line{grid-column:1/-1;width:58%;margin-left:calc(var(--side)*-1);margin-bottom:8px}.list a{text-decoration:none}.list a:hover{text-decoration:underline}.list p{font-size:var(--l);line-height:1.45}.list .facts{font-size:var(--s);margin-top:12px;color:#3f4d60}.empty{padding:0 var(--side) 96px;font-size:var(--l)}
 nav [aria-current]{text-decoration:underline;text-underline-offset:.3em}
