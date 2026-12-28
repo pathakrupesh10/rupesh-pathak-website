@@ -29,9 +29,9 @@ const cardUrl = new URL(card.src, Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Rupesh Pathak: stories" href="/rss.xml" />
@@ -48,6 +48,6 @@ const cardUrl = new URL(card.src, Astro.site);
   <body>
     {!ownNav && <header class="bar"><Nav /></header>}
     <main><slot /></main>
-    <footer><span>Rupesh Pathak, New Delhi</span><a href="/rss.xml">RSS feed</a></footer>
+    <footer><span>Rupesh Pathak, New Delhi</span></footer>
   </body>
 </html>
