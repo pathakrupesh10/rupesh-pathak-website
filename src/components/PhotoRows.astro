@@ -8,7 +8,7 @@ interface Photo {
   caption: string;
 }
 interface Props {
-  /** Each inner list is one row on wide screens. Photos in a row share one height. */
+  /** Each inner list is one row on wide screens. Photos in a row share one height, so three or four per row keeps them small. */
   rows: Photo[][];
   /** Set this when the photos start further down the page. */
   lazy?: boolean;
@@ -24,7 +24,7 @@ const shape = ({ src }: Photo) => src.width / src.height;
       <div class="row">
         {row.map((photo) => (
           <figure style={`flex:${shape(photo)} 1 0`}>
-            <Picture src={photo.src} formats={['avif', 'webp']} widths={[480, 800, 1200, 2000]} sizes={`(max-width: 760px) 100vw, ${Math.ceil((shape(photo) / total) * 90)}vw`} loading={r === 0 && !lazy ? 'eager' : 'lazy'} alt={photo.alt} />
+            <Picture src={photo.src} formats={['avif', 'webp']} widths={[480, 800, 1200, 2000]} sizes={`(max-width: 760px) 100vw, min(${Math.ceil((shape(photo) / total) * 90)}vw, ${Math.ceil((shape(photo) / total) * 1400)}px)`} loading={r === 0 && !lazy ? 'eager' : 'lazy'} alt={photo.alt} />
             <figcaption>{photo.caption}</figcaption>
           </figure>
         ))}
