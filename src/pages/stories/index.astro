@@ -16,8 +16,11 @@ import river from '../../assets/photos/bmc-river.jpg';
 import batch from '../../assets/photos/bmc-batch.jpg';
 import lakes from '../../assets/photos/bmc-lakes.jpg';
 import boots from '../../assets/photos/bmc-boots.jpg';
+import jump from '../../assets/photos/bmc-jump.jpg';
 import glacier from '../../assets/photos/bmc-glacier.jpg';
+import Next from '../../components/Next.astro';
 import { getStories } from '../../lib/stories';
+import { trips as upcoming } from '../../lib/trips';
 const stories = await getStories();
 // The camp photo leads. The rest follow the order of the course.
 const course = [
@@ -28,8 +31,11 @@ const course = [
   ],
   [
     { src: helmets, alt: 'Trainees in climbing helmets walking along a path in a green valley', caption: 'Walking out in helmets, 26 September' },
-    { src: packs, alt: 'Trainees with large rucksacks walking up a road below a jagged cliff', caption: 'Full packs on my mountaineering course, 1 October' },
-    { src: river, alt: 'A fast river running past yellow bushes and a dark forest', caption: 'By the river, 2 October' }
+    { src: packs, alt: 'Trainees with large rucksacks walking up a road below a jagged cliff', caption: 'Full packs on my mountaineering course, 1 October' }
+  ],
+  [
+    { src: river, alt: 'A fast river running past yellow bushes and a dark forest', caption: 'By the river, 2 October' },
+    { src: jump, alt: 'Rupesh kneeling on a forest road while a friend leaps high above him with arms and legs spread', caption: 'A break on the road' }
   ],
   [{ src: batch, alt: 'A large group in warm jackets sitting together on broken rock below a mountain', caption: 'The batch, 5 October' }],
   [
@@ -53,19 +59,21 @@ const trips = [
 ---
 
 <Base title="Stories | Rupesh Pathak" description="Travel stories by Rupesh Pathak.">
-  <section class="band page"><h1>Stories</h1><p>What each trip taught me, one trip at a time.</p></section>
-  <ol class="list">
-    {stories.map(({ id, data }) => (
-      <li>
-        <i class="line" aria-hidden="true"></i>
-        <a href={`/stories/${id}/`}><h2>{data.title}</h2></a>
-        <div><p>{data.description}</p><p class="facts">{data.facts}{data.draft && ' (draft, only on your Mac)'}</p></div>
-      </li>
-    ))}
-  </ol>
-  {stories.length === 0 && <p class="empty">The first story is being written.</p>}
+  <section class="band page"><h1>Stories</h1><p>{stories.length > 0 ? 'What each trip taught me, one trip at a time.' : 'Photos from my mountaineering course and other trips.'}</p></section>
+  {stories.length > 0 && (
+    <ol class="list">
+      {stories.map(({ id, data }) => (
+        <li>
+          <i class="line" aria-hidden="true"></i>
+          <a href={`/stories/${id}/`}><h2>{data.title}</h2></a>
+          <div><p>{data.description}</p><p class="facts">{data.facts}{data.draft && ' (draft, only on your Mac)'}</p></div>
+        </li>
+      ))}
+    </ol>
+  )}
   <section class="trips"><h2>My mountaineering course</h2><p>In September and October 2026 I did the Basic Mountaineering Course at NIMAS in Dirang, Arunachal Pradesh.</p></section>
   <PhotoRows rows={course} />
   <section class="trips"><h2>Photos from my trips</h2></section>
   <PhotoRows rows={trips} />
+  <Next links={[...(upcoming.length ? [['/#trips', 'Come on my next trip'] as [string, string]] : []), ['/photography/', 'See my photography']]} />
 </Base>

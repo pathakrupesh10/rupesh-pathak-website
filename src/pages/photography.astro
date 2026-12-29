@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Next from '../components/Next.astro';
 import PhotoRows from '../components/PhotoRows.astro';
+import { trips } from '../lib/trips';
 import ridge from '../assets/hero.jpg';
 import boat from '../assets/photos/fog-boat.jpg';
 import dogs from '../assets/photos/fog-dogs.jpg';
@@ -10,9 +12,11 @@ import pots from '../assets/photos/clay-pots.jpg';
 import lattice from '../assets/photos/humayuns-tomb-window.jpg';
 import stall from '../assets/photos/roadside-stall.jpg';
 import kumbh from '../assets/photos/mahakumbh.jpg';
+import hills from '../assets/photos/hills-haze.jpg';
+import bird from '../assets/photos/bird-branch.jpg';
 import riverMen from '../assets/photos/river-men.jpg';
 import dawn from '../assets/photos/dirang-dawn.jpg';
-import walker from '../assets/photos/road-walker.jpg';
+import packs from '../assets/photos/bmc-packs.jpg';
 import forestDog from '../assets/photos/forest-dog.jpg';
 import monastery from '../assets/photos/bmc-monastery.jpg';
 
@@ -39,11 +43,15 @@ const street = [
 ];
 const mountains = [
   [
+    { src: hills, alt: 'A forested ridge above layers of blue hills fading into haze', caption: 'Hills in the haze' },
+    { src: bird, alt: 'The dark outline of a small bird on a bare branch against a blue sky', caption: 'Bird on a branch' }
+  ],
+  [
     { src: dawn, alt: 'Rows of small clouds lit by the sunrise above blue-roofed buildings and hills', caption: 'Sunrise in Dirang on my mountaineering course, September 2026' },
     { src: monastery, alt: 'The inside of a monastery hall with bright cloth hangings and a golden altar', caption: 'Dirang Monastery, September 2026' }
   ],
   [
-    { src: walker, alt: 'A person with a large rucksack walking along a road beside a river', caption: 'On the road during my mountaineering course, September 2026' },
+    { src: packs, alt: 'Trainees with large rucksacks walking up a road below a jagged cliff', caption: 'On the road during my mountaineering course, October 2026' },
     { src: ridge, alt: 'Eight people seen from behind on a mountain ridge at dusk, two of them holding up peace signs', caption: 'On a ridge at dusk, Triund' },
     { src: forestDog, alt: 'A black dog with a white chest sitting among dry leaves and rucksacks', caption: 'Forest company, September 2026' }
   ]
@@ -55,10 +63,11 @@ const mountains = [
     <h1>Photography</h1>
     <p>Street photography came first. I walked around New Delhi with a camera, watching light, gestures and strangers.</p>
     <p class="jump"><a href="#street">Street</a><a href="#mountains">Mountains</a></p>
-    <p><a href="https://www.instagram.com/manual_eyes_/">See my photography on Instagram, @manual_eyes_</a></p>
+    <p><a class="insta" href="https://www.instagram.com/manual_eyes_/" aria-label="@manual_eyes_ on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" /><circle cx="12" cy="12" r="4.9" /><circle cx="18" cy="6" r="1.4" fill="currentColor" stroke="none" /></svg>@manual_eyes_</a></p>
   </section>
   <section class="trips" id="street"><h2>Street photography</h2></section>
   <PhotoRows rows={street} />
   <section class="trips" id="mountains"><h2>Mountain photography</h2></section>
   <PhotoRows rows={mountains} lazy />
+  <Next links={[...(trips.length ? [['/#trips', 'Come on my next trip'] as [string, string]] : []), ['/stories/', 'See photos from my trips']]} />
 </Base>

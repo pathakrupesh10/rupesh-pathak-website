@@ -42,12 +42,14 @@ const cardUrl = new URL(card.src, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={cardUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
     <Font cssVariable="--font-body" preload />
     <Font cssVariable="--font-title" preload />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     {!ownNav && <header class="bar"><Nav /></header>}
-    <main><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <footer><span>Rupesh Pathak, New Delhi</span></footer>
   </body>
 </html>

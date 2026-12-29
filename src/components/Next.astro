@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** Link address and text, shown at the end of a page. */
+  links: [string, string][];
+}
+const { links } = Astro.props;
+---
+
+<section class="band next">
+  <h2>Where to go from here</h2>
+  <ul>{links.map(([href, text]) => <li><a href={href}>{text}</a></li>)}</ul>
+</section>
